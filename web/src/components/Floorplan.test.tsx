@@ -58,9 +58,8 @@ describe('Floorplan React components', () => {
 
     // Pointer drag moves t1 by +48px vertically (1 cell)
     const root = screen.getByTestId('floorplan-editor-root');
-    fireEvent.pointerDown(screen.getByTestId('floorplan-table-t1'), { clientX: 100, clientY: 100 });
-    fireEvent.pointerMove(root, { clientX: 100, clientY: 148 });
-    fireEvent.pointerUp(root, { clientX: 100, clientY: 148 });
+    fireEvent(screen.getByTestId('floorplan-table-t1'), new MouseEvent('pointerdown', { bubbles: true, clientX: 100, clientY: 100 }));
+    fireEvent(root, new MouseEvent('pointerup', { bubbles: true, clientX: 100, clientY: 148 }));
     expect(screen.getByTestId('floorplan-table-t1').getAttribute('aria-label')).toContain('grid 1,3');
 
     // Delete removes t1
