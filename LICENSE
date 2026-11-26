@@ -1,0 +1,15 @@
+SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-PyCentric-Commercial
+
+Copyright (C) 2026 PyCentric. All rights reserved.
+
+This software is dual-licensed:
+
+1. Open Source License: GNU Affero General Public License v3.0 or later
+   (AGPL-3.0-or-later). You may redistribute and/or modify this software under
+   the terms of the AGPL-3.0-or-later as published by the Free Software
+   Foundation.
+
+2. Commercial License: LicenseRef-PyCentric-Commercial. Organizations wishing
+   to embed this library in proprietary products without AGPL-3.0 copyleft
+   obligations may obtain a commercial license from PyCentric at
+   https://pycentric.com/licensing.

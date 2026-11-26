@@ -1,0 +1,52 @@
+version: '3'
+
+tasks:
+  default:
+    desc: 'List available tasks'
+    cmds:
+      - task --list
+
+  install:
+    desc: 'Install Web and Flutter dependencies'
+    cmds:
+      - cd web && (npm ci || npm install)
+      - cd flutter && flutter pub get
+
+  fmt:
+    desc: 'Format TypeScript and Dart sources'
+    cmds:
+      - cd flutter && dart format lib test
+
+  lint:
+    desc: 'Run TypeScript typecheck and Flutter analyzer'
+    cmds:
+      - cd web && npx tsc --noEmit
+      - cd flutter && flutter analyze
+
+  test:fast:
+    desc: 'Run Web Vitest and Flutter unit/widget tests'
+    cmds:
+      - cd web && npx vitest run
+      - cd flutter && flutter test
+
+  test:
+    desc: 'Run full test suites'
+    cmds:
+      - task: test:fast
+
+  audit:
+    desc: 'Verify zero em-dashes and zero forbidden SDKs'
+    cmds:
+      - 'python3 -c "import pathlib,sys; bad=[str(p) for p in pathlib.Path(''.'').rglob(''*'') if p.is_file() and ''node_modules'' not in p.parts and ''.dart_tool'' not in p.parts and ''.git'' not in p.parts and p.suffix in {''.md'',''.ts'',''.tsx'',''.dart'',''.yaml'',''.yml'',''.toml'',''.json'',''.css'',''.py''} and (''\u2014'' in p.read_text(encoding=''utf-8'',errors=''ignore'') or ''\u2013'' in p.read_text(encoding=''utf-8'',errors=''ignore'') or ''@google/genai'' in p.read_text(encoding=''utf-8'',errors=''ignore''))]; sys.exit(1 if bad else 0)"'
+
+  clean:
+    desc: 'Remove build and test artifacts'
+    cmds:
+      - rm -rf web/dist web/coverage flutter/build flutter/.dart_tool
+
+  ci:
+    desc: 'Run full CI verification gate'
+    cmds:
+      - task: audit
+      - task: lint
+      - task: test:fast

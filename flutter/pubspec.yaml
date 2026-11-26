@@ -1,0 +1,20 @@
+# Copyright (C) 2026 PyCentric. All rights reserved.
+# SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-PyCentric-Commercial
+# Commercial licensing available at https://pycentric.com/licensing.
+
+name: pc_floorplan
+description: PyCentric Layer 1 grid-based floorplan layout, deterministic seating engine, and accessible Flutter CustomPainter widgets.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0

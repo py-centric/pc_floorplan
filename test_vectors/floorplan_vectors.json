@@ -1,0 +1,344 @@
+{
+  "schemaVersion": "1.0.0",
+  "snapCases": [
+    {
+      "px": 0,
+      "py": 0,
+      "cellSize": 40,
+      "expected": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "px": 59,
+      "py": 61,
+      "cellSize": 40,
+      "expected": {
+        "x": 1,
+        "y": 2
+      }
+    },
+    {
+      "px": -10,
+      "py": 80,
+      "cellSize": 40,
+      "expected": {
+        "x": 0,
+        "y": 2
+      }
+    }
+  ],
+  "footprintCases": [
+    {
+      "w": 2,
+      "h": 1,
+      "rotation": 0,
+      "expected": {
+        "w": 2,
+        "h": 1
+      }
+    },
+    {
+      "w": 2,
+      "h": 1,
+      "rotation": 90,
+      "expected": {
+        "w": 1,
+        "h": 2
+      }
+    },
+    {
+      "w": 2,
+      "h": 1,
+      "rotation": 180,
+      "expected": {
+        "w": 2,
+        "h": 1
+      }
+    },
+    {
+      "w": 2,
+      "h": 1,
+      "rotation": 270,
+      "expected": {
+        "w": 1,
+        "h": 2
+      }
+    }
+  ],
+  "clampCases": [
+    {
+      "x": -2,
+      "y": 15,
+      "w": 2,
+      "h": 1,
+      "rotation": 0,
+      "cols": 12,
+      "rows": 8,
+      "expected": {
+        "x": 0,
+        "y": 7
+      }
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "w": 2,
+      "h": 1,
+      "rotation": 90,
+      "cols": 12,
+      "rows": 8,
+      "expected": {
+        "x": 11,
+        "y": 6
+      }
+    }
+  ],
+  "baseFloorplan": {
+    "schemaVersion": "1.0.0",
+    "grid": {
+      "cols": 12,
+      "rows": 8,
+      "cellSize": 48
+    },
+    "zones": [
+      {
+        "id": "main",
+        "label": "Main Dining",
+        "colorToken": "--md-sys-color-primary-container"
+      },
+      {
+        "id": "patio",
+        "label": "Garden Patio",
+        "colorToken": "--md-sys-color-secondary-container",
+        "dietaryTags": [
+          "vegan",
+          "halal"
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "id": "t1",
+        "label": "T1",
+        "shape": "round",
+        "x": 1,
+        "y": 1,
+        "w": 2,
+        "h": 2,
+        "rotation": 0,
+        "capacity": 4,
+        "zoneId": "main",
+        "status": "free"
+      },
+      {
+        "id": "t2",
+        "label": "T2",
+        "shape": "rect",
+        "x": 4,
+        "y": 1,
+        "w": 3,
+        "h": 2,
+        "rotation": 0,
+        "capacity": 6,
+        "zoneId": "main",
+        "status": "free"
+      },
+      {
+        "id": "t3",
+        "label": "T3",
+        "shape": "booth",
+        "x": 8,
+        "y": 1,
+        "w": 2,
+        "h": 2,
+        "rotation": 0,
+        "capacity": 4,
+        "zoneId": "patio",
+        "status": "reserved"
+      }
+    ],
+    "assignments": []
+  },
+  "moveCases": [
+    {
+      "tableId": "t1",
+      "x": 1,
+      "y": 4,
+      "ok": true,
+      "expectedX": 1,
+      "expectedY": 4
+    },
+    {
+      "tableId": "t1",
+      "x": 3,
+      "y": 1,
+      "ok": false,
+      "errorCode": "COLLISION"
+    },
+    {
+      "tableId": "t1",
+      "x": 11,
+      "y": 7,
+      "ok": false,
+      "errorCode": "OUT_OF_BOUNDS"
+    }
+  ],
+  "rotateCases": [
+    {
+      "tableId": "t2",
+      "rotation": 90,
+      "ok": true,
+      "expectedRotation": 90
+    }
+  ],
+  "resizeCases": [
+    {
+      "tableId": "t1",
+      "w": 2,
+      "h": 3,
+      "ok": true
+    },
+    {
+      "tableId": "t1",
+      "w": 4,
+      "h": 2,
+      "ok": false,
+      "errorCode": "COLLISION"
+    },
+    {
+      "tableId": "t1",
+      "w": 0,
+      "h": 2,
+      "ok": false,
+      "errorCode": "INVALID_DIMENSIONS"
+    }
+  ],
+  "autoSeatCase": {
+    "guests": [
+      {
+        "guestId": "g1",
+        "guestName": "Thabo Mokoena",
+        "partyId": "p1"
+      },
+      {
+        "guestId": "g2",
+        "guestName": "Naledi Mokoena",
+        "partyId": "p1"
+      },
+      {
+        "guestId": "g3",
+        "guestName": "Sipho Dlamini",
+        "partyId": "p1"
+      },
+      {
+        "guestId": "g4",
+        "guestName": "Amina Patel",
+        "partyId": "p2",
+        "dietary": [
+          "halal"
+        ],
+        "preferredZoneId": "patio"
+      },
+      {
+        "guestId": "g5",
+        "guestName": "Yusuf Patel",
+        "partyId": "p2",
+        "dietary": [
+          "halal"
+        ],
+        "preferredZoneId": "patio"
+      },
+      {
+        "guestId": "g6",
+        "guestName": "Liam Botha"
+      }
+    ],
+    "expectedAssignments": [
+      {
+        "guestId": "g1",
+        "tableId": "t1",
+        "seatIndex": 0
+      },
+      {
+        "guestId": "g2",
+        "tableId": "t1",
+        "seatIndex": 1
+      },
+      {
+        "guestId": "g3",
+        "tableId": "t1",
+        "seatIndex": 2
+      },
+      {
+        "guestId": "g4",
+        "tableId": "t3",
+        "seatIndex": 0
+      },
+      {
+        "guestId": "g5",
+        "tableId": "t3",
+        "seatIndex": 1
+      },
+      {
+        "guestId": "g6",
+        "tableId": "t1",
+        "seatIndex": 3
+      }
+    ],
+    "expectedUnassigned": []
+  },
+  "oakBistroTransitions": [
+    {
+      "from": "free",
+      "to": "seated",
+      "allowed": true
+    },
+    {
+      "from": "free",
+      "to": "reserved",
+      "allowed": true
+    },
+    {
+      "from": "reserved",
+      "to": "seated",
+      "allowed": true
+    },
+    {
+      "from": "seated",
+      "to": "ordering",
+      "allowed": true
+    },
+    {
+      "from": "ordering",
+      "to": "eating",
+      "allowed": true
+    },
+    {
+      "from": "eating",
+      "to": "bill",
+      "allowed": true
+    },
+    {
+      "from": "bill",
+      "to": "cleaning",
+      "allowed": true
+    },
+    {
+      "from": "cleaning",
+      "to": "free",
+      "allowed": true
+    },
+    {
+      "from": "free",
+      "to": "bill",
+      "allowed": false
+    },
+    {
+      "from": "cleaning",
+      "to": "eating",
+      "allowed": false
+    }
+  ]
+}
