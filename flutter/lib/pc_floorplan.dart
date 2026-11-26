@@ -1,4 +1,4 @@
-library pc_floorplan;
+library;
 
 export 'src/core/geometry.dart';
 export 'src/core/history.dart';
