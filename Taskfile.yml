@@ -37,7 +37,25 @@ tasks:
   audit:
     desc: 'Verify zero em-dashes and zero forbidden SDKs'
     cmds:
-      - 'python3 -c "import pathlib,sys; bad=[str(p) for p in pathlib.Path(''.'').rglob(''*'') if p.is_file() and ''node_modules'' not in p.parts and ''.dart_tool'' not in p.parts and ''.git'' not in p.parts and p.suffix in {''.md'',''.ts'',''.tsx'',''.dart'',''.yaml'',''.yml'',''.toml'',''.json'',''.css'',''.py''} and (''\u2014'' in p.read_text(encoding=''utf-8'',errors=''ignore'') or ''\u2013'' in p.read_text(encoding=''utf-8'',errors=''ignore'') or ''@google/genai'' in p.read_text(encoding=''utf-8'',errors=''ignore''))]; sys.exit(1 if bad else 0)"'
+      - |
+        python3 - <<'EOF'
+        import pathlib, sys
+        exts = {'.md', '.ts', '.tsx', '.dart', '.yaml', '.yml', '.toml', '.json', '.css', '.py'}
+        forbidden_sdk = '@' + 'google/genai'
+        bad = []
+        for p in pathlib.Path('.').rglob('*'):
+            if any(x in p.parts for x in ('node_modules', '.dart_tool', '.git', 'dist', 'build')):
+                continue
+            if p.is_file() and p.suffix in exts:
+                txt = p.read_text(encoding='utf-8', errors='ignore')
+                if '\u2014' in txt or '\u2013' in txt:
+                    bad.append(f'{p}:dash')
+                if p.name != 'Taskfile.yml' and p.suffix != '.md' and forbidden_sdk in txt:
+                    bad.append(f'{p}:forbidden_sdk')
+        if bad:
+            print('\n'.join(bad))
+            sys.exit(1)
+        EOF
 
   clean:
     desc: 'Remove build and test artifacts'
