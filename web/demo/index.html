@@ -5,8 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>pc_floorplan Interactive Demo</title>
   <style>
-    :root[data-theme="dark"] { --bg: #0b0f19; --surface: #111827; --text: #f8fafc; --muted: #94a3b8; --border: rgba(148,163,184,0.22); --accent: #2563eb; }
-    :root[data-theme="light"] { --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #475569; --border: #cbd5e1; --accent: #2563eb; }
+    :root[data-theme="dark"] {
+      --bg: #0b0f19; --surface: #111827; --text: #f8fafc; --muted: #94a3b8;
+      --border: rgba(148,163,184,0.28); --accent: #38bdf8;
+      --pc-bg-canvas: #0f172a; --pc-bg-surface: #1e293b; --pc-bg-subtle: #111827;
+      --pc-border: rgba(148,163,184,0.28); --pc-border-strong: rgba(148,163,184,0.52);
+      --pc-text-primary: #f8fafc; --pc-text-secondary: #cbd5e1; --pc-text-muted: #94a3b8;
+      --pc-accent: #38bdf8; --pc-accent-fg: #0f172a; --pc-accent-soft: rgba(56, 189, 248, 0.18);
+      --m3e-shape-md: 12px; --m3e-shape-sm: 8px;
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #475569;
+      --border: #cbd5e1; --accent: #2563eb;
+      --pc-bg-canvas: #f8fafc; --pc-bg-surface: #ffffff; --pc-bg-subtle: #f1f5f9;
+      --pc-border: #cbd5e1; --pc-border-strong: #64748b;
+      --pc-text-primary: #0f172a; --pc-text-secondary: #334155; --pc-text-muted: #64748b;
+      --pc-accent: #2563eb; --pc-accent-fg: #ffffff; --pc-accent-soft: rgba(37, 99, 235, 0.12);
+      --m3e-shape-md: 12px; --m3e-shape-sm: 8px;
+      color-scheme: light;
+    }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
     .demo-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1.5rem; border-bottom: 1px solid var(--border); background: var(--surface); }
@@ -15,6 +33,9 @@
     .demo-btn[aria-pressed="true"] { border-color: var(--accent); background: rgba(37, 99, 235, 0.16); }
     main { max-width: 1480px; margin: 1.5rem auto; padding: 0 1.5rem 2rem; display: grid; gap: 1.5rem; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem; }
+    .card button:not([data-testid^="floorplan-table-"]) { background: var(--pc-bg-surface); color: var(--pc-text-primary); border: 1px solid var(--pc-border-strong); border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .card button:not([data-testid^="floorplan-table-"]):disabled { opacity: 0.45; cursor: not-allowed; }
+    .card input, .card select { background: var(--pc-bg-subtle); color: var(--pc-text-primary); border: 1px solid var(--pc-border-strong); border-radius: 8px; padding: 0.45rem 0.65rem; }
     html[data-calm="true"], html[data-calm="true"] *, html[data-calm="true"] *::before, html[data-calm="true"] *::after {
       animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important;
     }

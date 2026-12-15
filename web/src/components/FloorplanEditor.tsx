@@ -177,7 +177,16 @@ export const FloorplanEditor: React.FC<FloorplanEditorProps> = ({
           type="button"
           onClick={handleUndo}
           disabled={!canUndo(history)}
-          style={{ minHeight: '44px', padding: '0 12px' }}
+          style={{
+            minHeight: '44px',
+            padding: '0 12px',
+            borderRadius: FLOORPLAN_TOKENS.radiusSm,
+            border: `1px solid ${FLOORPLAN_TOKENS.borderStrong}`,
+            background: FLOORPLAN_TOKENS.surfaceBg,
+            color: FLOORPLAN_TOKENS.textPrimary,
+            opacity: canUndo(history) ? 1 : 0.45,
+            cursor: canUndo(history) ? 'pointer' : 'not-allowed',
+          }}
         >
           Undo
         </button>
@@ -185,12 +194,21 @@ export const FloorplanEditor: React.FC<FloorplanEditorProps> = ({
           type="button"
           onClick={handleRedo}
           disabled={!canRedo(history)}
-          style={{ minHeight: '44px', padding: '0 12px' }}
+          style={{
+            minHeight: '44px',
+            padding: '0 12px',
+            borderRadius: FLOORPLAN_TOKENS.radiusSm,
+            border: `1px solid ${FLOORPLAN_TOKENS.borderStrong}`,
+            background: FLOORPLAN_TOKENS.surfaceBg,
+            color: FLOORPLAN_TOKENS.textPrimary,
+            opacity: canRedo(history) ? 1 : 0.45,
+            cursor: canRedo(history) ? 'pointer' : 'not-allowed',
+          }}
         >
           Redo
         </button>
         {selectedTable && nextStatuses.length > 0 ? (
-          <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
             <span>Status ({selectedTable.status ?? 'free'}):</span>
             {nextStatuses.map((st) => (
               <button
@@ -202,7 +220,15 @@ export const FloorplanEditor: React.FC<FloorplanEditorProps> = ({
                     `Set ${selectedTable.label} to ${st}.`,
                   )
                 }
-                style={{ minHeight: '44px', padding: '0 10px' }}
+                style={{
+                  minHeight: '44px',
+                  padding: '0 10px',
+                  borderRadius: FLOORPLAN_TOKENS.radiusSm,
+                  border: `1px solid ${FLOORPLAN_TOKENS.borderStrong}`,
+                  background: FLOORPLAN_TOKENS.subtleBg,
+                  color: FLOORPLAN_TOKENS.textPrimary,
+                  cursor: 'pointer',
+                }}
               >
                 {st}
               </button>
